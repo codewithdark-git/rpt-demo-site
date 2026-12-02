@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 148/622: design and sample · RPT Signals</title>
+<meta name="description" content="RPT Signals, second study: 148 SEC related-party fraud cases and 590 competitors; design, sample, coverage gate and approved decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-page="study-148">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+<header class="topnav">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="brand-name">RPT Signals</span><span class="brand-sub">Related-party transactions and fraud risk</span></a>
+    <button class="navtoggle" aria-label="Menu" aria-expanded="false">Menu</button>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="index.html" data-page="index">Overview</a>
+      <a href="sample.html" data-page="sample">Sample</a>
+      <a href="methodology.html" data-page="methodology">Method</a>
+      <a href="results.html" data-page="results">Results</a>
+      <a href="model.html" data-page="model">Model</a>
+      <a href="explore.html" data-page="explore">Firms</a>
+      <a href="study-148.html" data-page="study-148">148/622 study</a>
+      <button type="button" class="present-toggle" id="present-toggle" aria-pressed="false" title="Show one section at a time (P)">Presentation</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="main">
+<div id="banner" class="banner error" hidden></div>
+
+<section class="hero" data-slide="Study 148/622" id="s148">
+  <p class="kicker">Second study · sample 148/622 · confirmatory run of 1 December 2026</p>
+  <h1>A larger test: 148 SEC related-party fraud cases and their competitors</h1>
+  <p class="lede">The same question on a new, larger sample. Firms named in SEC enforcement releases about related-party transactions are compared with competitors of the same industry and similar size, using only what each firm had published in the five fiscal years before its case became public. The hypotheses, variables, coverage rule and tests were fixed in a brief of 18 November 2026, before any data were analysed, and every departure was logged and approved before the confirmatory run.</p>
+  <dl class="metrics">
+    <div><dt>148</dt><dd>RPT firms named in 297 SEC enforcement releases</dd></div>
+    <div><dt>119</dt><dd>fraud firms analysed (446 firm-years)</dd></div>
+    <div><dt>590</dt><dd>matched competitors (2,248 firm-years)</dd></div>
+    <div><dt>2,694</dt><dd>firm-years in 119 matched sets, years −5 to −1</dd></div>
+  </dl>
+  <p class="actions"><a class="btn primary" href="study-148.html">Design and sample</a> <a class="btn" href="study-148-results.html">Results</a></p>
+</section>
+
+<section data-slide="How the study works" id="how">
+  <h2>How the study works</h2>
+  <div id="v-pipe" class="chart"></div>
+  <ol class="steplist">
+    <li><b>Cases.</b> 148 firms named in 297 Accounting and Auditing Enforcement Releases about related-party transactions.</li>
+    <li><b>Competitors.</b> Up to five per case, from the same industry and of similar size, with no enforcement.</li>
+    <li><b>Window.</b> The five fiscal years before the case became public (event years −5 to −1).</li>
+    <li><b>Variables.</b> Three layers: financial exposure (L1), disclosure of the RPT note (L2) and governance of related-party transactions (L3); audit and internal-control signals (material weakness, going-concern opinion, auditor change, restatement) form the comparison index TRAD_INDEX.</li>
+    <li><b>Coverage gate.</b> A variable enters only if it is observed in at least 40% of firm-years in both groups; otherwise its listed replacement is used, if it passes.</li>
+    <li><b>Score.</b> Each variable is ranked within its fiscal year, the ranks are averaged within each layer, and RPT_FRS = 10 × the mean of the layer scores.</li>
+    <li><b>Tests.</b> Conditional logit within matched sets, with leverage, ROA, any-RPT and missing-amount controls; errors clustered by matched set; Holm adjustment across H1–H3. H5 compares held-out AUC with and without RPT_FRS, scored leave-one-set-out, against a permutation test that swaps whole firm histories.</li>
+    <li><b>Learned models.</b> As a secondary analysis, four models learn their own weights for all RPT variables; the gain over the audit signals is judged against a permutation test.</li>
+  </ol>
+</section>
+
+<article class="finding" data-slide="Sample" id="sample">
+  <div class="verdict"><h2>From 148 named firms to 119 analysed fraud firms and 590 competitors</h2>
+  <p>Firms without a 10-K or 20-F on EDGAR in their window could not be matched. Seven matched firms had no annual report in the five years before revelation; their whole set leaves the design.</p></div>
+  <div><div id="v-funnel" class="chart"></div><div id="v-funnel-cg" class="chart" style="margin-top:1rem"></div></div>
+</article>
+
+<article class="finding" data-slide="Coverage gate" id="gate">
+  <div class="verdict"><h2>The coverage gate left the financial layer empty</h2>
+  <p>Disclosure (RP_INCOMP, RP_VAGUE) and governance (RP_NOPOLICY, with INSIDER_OWN replacing board independence) pass. No financial variable reaches 40% in both groups: RP_NET and RP_FLOW are observed for about 40% of fraud firm-years but only 26–30% of competitor firm-years. H1 was therefore deferred in the confirmatory run and tested later in a logged, post-hoc addendum.</p></div>
+  <div><div id="v-gate" class="chart"></div><details class="tbl"><summary>Data table</summary><div id="t-gate"></div></details></div>
+</article>
+
+<section data-slide="Approved decisions" id="decisions">
+  <h2>Decisions fixed before the confirmatory run</h2>
+  <p class="small muted">Twelve Deviations_Log items and the coding choices P1–P10 were approved on 30 November 2026; the code refuses a confirmatory run until every item carries a decision, an approver and a date. An exploratory run had been seen before the approval; the approved decisions apply the coverage rules as written. Item 13 (highlighted) was logged afterwards and is post-hoc.</p>
+  <div class="table-wrap" id="t-dec"></div>
+</section>
+
+<section data-slide="Quality checks" id="checks">
+  <h2>Quality checks</h2>
+  <div class="table-wrap" id="t-checks"></div>
+</section>
+
+</main>
+<div class="present-controls" id="present-controls" hidden>
+  <button type="button" id="present-prev" class="btn">← Previous</button>
+  <span id="present-pos" class="small muted"></span>
+  <button type="button" id="present-next" class="btn">Next →</button>
+  <button type="button" id="present-exit" class="btn">Exit</button>
+</div>
+<footer class="site"><div class="inner">
+  <div class="foot-brand"><span class="brand-name">RPT Signals</span><span>Related-party transactions and fraud risk · a matched case-control study of SEC enforcement cases</span></div>
+  <p>Built from public SEC EDGAR filings. The results are associations observed in the five fiscal years before each case became public, not predictions. The underlying datasets and code will be released when the research is published.</p>
+</div></footer>
+<script src="assets/js/nav.js"></script>
+<script type="module" src="assets/js/present.js"></script>
+
+<script type="module" src="assets/js/s148.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 148/622: results · RPT Signals</title>
+<meta name="description" content="RPT Signals, second study: hypothesis tests, post-hoc H1 addendum, learned models and fraud firms v competitors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-page="study-148">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+<header class="topnav">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="brand-name">RPT Signals</span><span class="brand-sub">Related-party transactions and fraud risk</span></a>
+    <button class="navtoggle" aria-label="Menu" aria-expanded="false">Menu</button>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="index.html" data-page="index">Overview</a>
+      <a href="sample.html" data-page="sample">Sample</a>
+      <a href="methodology.html" data-page="methodology">Method</a>
+      <a href="results.html" data-page="results">Results</a>
+      <a href="model.html" data-page="model">Model</a>
+      <a href="explore.html" data-page="explore">Firms</a>
+      <a href="study-148.html" data-page="study-148">148/622 study</a>
+      <button type="button" class="present-toggle" id="present-toggle" aria-pressed="false" title="Show one section at a time (P)">Presentation</button>
+    </nav>
+  </div>
+</header>
+<main class="page" id="main">
+<div id="banner" class="banner error" hidden></div>
+
+<header class="pagehead" data-slide="Results 148/622" id="results-head">
+  <p class="kicker">Second study · sample 148/622</p>
+  <h1>Results of the 148/622 study</h1>
+  <p class="lede">Of the hypotheses fixed in advance, none meets its decision rule in the confirmatory run. Disclosure runs the opposite way, and the rule-based score adds nothing to the audit signals. Two later analyses do find signal: related-party lending, tested post-hoc, is about twice as common in fraud firms, and learned models that weight all RPT variables add to the audit signals.</p>
+  <p class="actions"><a class="btn" href="study-148.html">Design and sample</a> <a class="btn primary" href="study-148-results.html">Results</a></p>
+</header>
+
+<section data-slide="Hypothesis dashboard" id="dashboard">
+  <h2>Hypotheses and learned models, one reading each</h2>
+  <p class="small muted">Decision rule for H1–H3: odds ratio above 1 and Holm-adjusted p below 0.05 (errors clustered by matched set). H4: a significant layer difference at years −5 to −3. H5: permutation p below 0.05. "Post-hoc" marks an analysis chosen after the exploratory results were seen.</p>
+  <div class="dash" id="dash"></div>
+</section>
+<article class="finding" data-slide="Effect sizes" id="h13">
+  <div class="verdict"><h2>Within matched sets, related-party lending is higher in fraud firms (OR 1.68, post-hoc); disclosure runs the other way</h2><p><b>Question.</b> Is each layer score higher in fraud firm-years than in the same set's competitor firm-years?</p><p><b>How to read.</b> Odds ratios per standard deviation on a log axis; 1 means no difference; intervals are 95%, clustered by matched set. The orange point is the post-hoc H1 addendum.</p></div>
+  <div><div id="v-h13" class="chart"></div><details class="tbl"><summary>Data table</summary><div id="t-h13"></div></details></div>
+</article>
+<article class="finding" data-slide="H1 addendum" id="h1add">
+  <div class="verdict"><h2>Related-party lending: 36.6% of fraud firm-years against 18.5% of competitor firm-years</h2><p><b>What was done.</b> On 2 December 2026, after the exploratory result had been seen, a post-hoc deviation (item 13) set L1 to a related-party lending dummy: 1 if the coded lending amount is above zero, 0 if it is zero or the filing discloses no related-party transaction. It passes the gate (71% and 59% coverage). It counts receivables as well as loans, and the post-hoc choice is a limitation; a loans-only measure coded from the notes is the planned check.</p><p><b>Result.</b> The association holds under strict coding, with stated amounts only, and jointly with the other layers. It is significant in every window year from −5, with no trend.</p><p><span data-s148="h1-rob-note"></span></p></div>
+  <div><div id="v-h1tg" class="chart"></div><div id="v-h1rob" class="chart" style="margin-top:1rem"></div><details class="tbl"><summary>Data table</summary><div id="t-h1rob"></div></details><div id="v-h1year" class="chart" style="margin-top:1rem"></div><details class="tbl"><summary>Data table</summary><div id="t-h1year"></div></details></div>
+</article>
+<article class="finding" data-slide="Year by year" id="h4">
+  <div class="verdict"><h2>No disclosure or governance year passes; the governance gap is largest at year −5 and fades</h2><p><b>Question (H4).</b> Are the differences present already in the earlier window years (−5 to −3)?</p><p><b>Finding.</b> The smallest p-value is 0.051 (governance, year −5). The pooled trend tests (in the second table) find no significant change per year.</p></div>
+  <div><div id="v-h4" class="chart"></div><details class="tbl"><summary>Data table: by year</summary><div id="t-h4"></div></details><details class="tbl"><summary>Data table: trend</summary><div id="t-h4t"></div></details></div>
+</article>
+<article class="finding" data-slide="H5" id="h5">
+  <div class="verdict"><h2>The rule-based score does not add to the audit and internal-control signals</h2><p><b>Question.</b> Model A uses TRAD_INDEX, leverage and ROA; Model B adds RPT_FRS. Both are scored leave-one-set-out.</p><p><b>Finding.</b> The pooled AUC gain lies within the range produced by permuting whole firm histories, and within sets Model B is slightly worse. At the same false-alarm rate, Model B does not flag fraud firms earlier.</p><p><span data-s148="h5-note"></span></p></div>
+  <div><div id="v-h5" class="chart"></div><details class="tbl"><summary>Permutation test</summary><div id="t-h5null"></div></details><details class="tbl"><summary>Timing at equal false-alarm rate</summary><div id="t-h5time"></div></details></div>
+</article>
+<article class="finding" data-slide="Learned models" id="ml">
+  <div class="verdict"><h2>Learned models gain: within-set AUC 0.652 with audit signals, 0.705 with the RPT variables added</h2><p><b>What was done.</b> A penalised conditional logit, an elastic net, a random forest, XGBoost and their rank ensemble, each trained and tested leave-one-set-out on four feature sets: the audit signals with leverage and ROA (TRAD), the 16 RPT variables that pass the gate (RPT), both together (ALL), and RPT with the ungated variables (RPT_EXT). Hyperparameters were fixed in advance.</p><p><b>Finding.</b> Adding the RPT variables raises within-set AUC in every model. In the two linear models the gain exceeds all 50 permutations of the RPT block (p 0.020, the smallest possible with 50).</p></div>
+  <div><div id="v-ml" class="chart"></div><details class="tbl"><summary>Data table</summary><div id="t-ml"></div></details><div id="v-mlgain" class="chart" style="margin-top:1rem"></div><details class="tbl"><summary>Data table</summary><div id="t-mlgain"></div></details></div>
+</article>
+<article class="finding" data-slide="Where the signal comes from" id="mlwhy">
+  <div class="verdict"><h2>The signal is in the wording of the RPT note, not in missing values</h2><p><b>Missing values.</b> A model given only the pattern of missing values of TRAD + RPT is close to chance, so the gain is not a missing-data effect. The pattern of the ungated financial variables does carry signal, which is why they stay outside the main sets.</p><p><b>Importance.</b> In XGBoost the RPT-note text measures carry about half of the SHAP importance, the audit signals about 40%.</p><p><b>Direction.</b> In the penalised logit, fraud goes with less incomplete RPT notes, wording further from peers' notes, any RPT disclosed and no RPT policy; each sign is the same in every fold. This runs against H2, so it is exploratory.</p><p><b>Check.</b> <span data-s148="dry-note"></span></p></div>
+  <div><div id="v-mlmiss" class="chart"></div><div id="v-shap" class="chart" style="margin-top:1rem"></div><div id="v-shapf" class="chart" style="margin-top:1rem"></div><details class="tbl"><summary>SHAP table</summary><div id="t-shap"></div></details><div id="v-coef" class="chart" style="margin-top:1rem"></div><details class="tbl"><summary>Coefficient table</summary><div id="t-coef"></div></details><details class="tbl"><summary>Shuffled-label check</summary><div id="t-dry"></div></details></div>
+</article>
+<article class="finding" data-slide="Fraud firms v competitors" id="groups">
+  <div class="verdict"><h2>Fraud firms and competitors, shown separately</h2><p><b>What is shown.</b> Means and medians in the window for fraud firms (446 firm-years) and competitors (2,248), and how many matched sets have the fraud firm above or below its competitors.</p><p><b>Reading.</b> Fraud firms have more audit and internal-control signals, lower disclosure scores (more complete notes), and report related-party lending about twice as often.</p></div>
+  <div><div id="v-tg" class="chart"></div><div id="v-tgyear" class="chart" style="margin-top:1rem"></div><details class="tbl"><summary>All variables: mean and median by group</summary><div id="t-tg"></div></details></div>
+</article>
+
+<section data-slide="Robustness" id="robust">
+  <h2>Robustness of H2 and H3</h2>
+  <p class="small muted">H2's reversed direction holds in every run and is significant after Holm with Altman Z added; H3 stays non-significant.</p>
+  <div class="table-wrap" id="t-rob"></div>
+</section>
+
+<section data-slide="Reading the results" id="reading">
+  <h2>Reading the results</h2>
+  <ul class="steplist">
+    <li><b>Confirmatory.</b> H2–H5 are tested exactly as fixed in advance: none meets its decision rule, and H2 points the other way.</li>
+    <li><b>Post-hoc.</b> The H1 lending result was chosen after the exploratory results were seen and still needs confirming, with a loans-only measure coded from the RPT notes or on new data.</li>
+    <li><b>Exploratory.</b> The learned models show that RPT information, mainly how the note is written, adds to the audit signals, in a direction the hypotheses did not predict.</li>
+    <li><b>Associations.</b> All results describe the five years before public disclosure; they are not predictions.</li>
+  </ul>
+</section>
+
+</main>
+<div class="present-controls" id="present-controls" hidden>
+  <button type="button" id="present-prev" class="btn">← Previous</button>
+  <span id="present-pos" class="small muted"></span>
+  <button type="button" id="present-next" class="btn">Next →</button>
+  <button type="button" id="present-exit" class="btn">Exit</button>
+</div>
+<footer class="site"><div class="inner">
+  <div class="foot-brand"><span class="brand-name">RPT Signals</span><span>Related-party transactions and fraud risk · a matched case-control study of SEC enforcement cases</span></div>
+  <p>Built from public SEC EDGAR filings. The results are associations observed in the five fiscal years before each case became public, not predictions. The underlying datasets and code will be released when the research is published.</p>
+</div></footer>
+<script src="assets/js/nav.js"></script>
+<script type="module" src="assets/js/present.js"></script>
+
+<script type="module" src="assets/js/s148.js"></script>
+</body>
+</html>
